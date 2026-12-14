@@ -1,6 +1,8 @@
 # py3DED - Simulation of 3D ED data sets
 
+[![PyPI version](https://badge.fury.io/py/py3DED.svg)](https://badge.fury.io/py/py3DED)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
+[![DOI](https://img.shields.io/badge/DOI-10.1107%2FS2053273326011733-blue)](https://doi.org/10.1107/S2053273326011733)
 
 py3DED is a Python package that makes use of the *ab*TEM package to simulate 3D electron diffraction data using either the Bloch wave approach or the multislice approach.
 
