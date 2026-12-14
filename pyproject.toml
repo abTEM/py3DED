@@ -1,3 +1,71 @@
 [build-system]
-requires = ["setuptools >= 77", "wheel"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
+
+[project]
+name = "py3DED"
+authors = [
+    {name = "Jacob Madsen"},
+    {name = "Małgorzata Katarzyna Cabaj"},
+    {name = "Paul Klar"},
+]
+description = "Simulation of continuous-rotation 3D electron diffraction data sets by multislice and Bloch waves, using abTEM"
+readme = "README.md"
+requires-python = ">=3.11"
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+
+# Lower bounds only, each the oldest version that runs every program
+# end to end; requirements.txt pins a tested environment.
+dependencies = [
+    "abtem>=1.1.0",  # the first release with the 3DED tooling
+    "ase>=3.23",
+    "dask>=2025.1.0",
+    "matplotlib>=3.8.4",
+    "numpy>=2.1.2",
+    "pandas>=2.2.2",  # 2.2.0 does not support numpy 2
+    "scipy>=1.13",
+    "xarray>=2025.6",  # older versions cannot write zarr 3 stores
+    "zarr>=3.1",
+]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+# abTEM's GPU extras: CuPy with the CUDA libraries, no CUDA Toolkit needed. Install
+# only one, the CUDA major version `nvidia-smi` shows: two CuPy packages in one
+# environment conflict.
+cuda12 = [
+    "abtem[cuda12]>=1.1.0",
+]
+cuda13 = [
+    "abtem[cuda13]>=1.1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/abTEM/py3DED"
+Article = "https://doi.org/10.1107/S2053273326011733"
+abTEM = "https://github.com/abTEM/abTEM"
+
+[tool.setuptools]
+packages = ["py3DED"]
+zip-safe = false
+
+[tool.setuptools.dynamic]
+version = {attr = "py3DED._version.__version__"}
+
+[tool.uv]
+# uv resolves every extra together (`uv lock`, `uv sync`); pip ignores this table.
+conflicts = [
+    [{ extra = "cuda12" }, { extra = "cuda13" }],
+]

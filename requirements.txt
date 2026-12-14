@@ -1,4 +1,4 @@
-# A tested environment, for reproducing results exactly. setup.cfg only sets
+# A tested environment, for reproducing results exactly. pyproject.toml only sets
 # lower bounds; install these with: pip install -r requirements.txt py3DED
 abtem==1.1.0
 ase==3.29.0
