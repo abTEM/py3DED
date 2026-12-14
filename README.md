@@ -46,14 +46,11 @@ git clone https://github.com/abTEM/py3DED.git
 ```
 
 ## GPU support
-If you have a CuPy-compatible GPU and the CUDA Toolkit installed, a GPU will drastically speed up calculations of *ab*TEM. Install py3DED with its `gpu` extra, which adds CuPy for CUDA 12:
+A GPU drastically speeds up the calculations. py3DED uses *ab*TEM's GPU support: see the [GPU section of *ab*TEM's installation guide](https://abtem.github.io/doc/getting_started/install.html#gpu). For NVIDIA GPUs, py3DED's `cuda12` and `cuda13` extras install *ab*TEM's extras of the same names, which bring CuPy and the CUDA libraries:
 ```sh
-pip install "py3DED[gpu]"
+pip install "py3DED[cuda12]"
 ```
-
-This setup was tested with an Nvidia GeForce RTX 3060 and [CUDA Toolkit 12.9](https://developer.nvidia.com/cuda-12-9-1-download-archive) installed. You need CUDA Toolkit version 12 and the corresponding version of CuPy.
-
-The extra installs CuPy 13: on one test system, CuPy 14 resulted in a drastically longer runtime. This was not investigated further.
+Use `cuda13` instead if `nvidia-smi` shows CUDA 13.0 or higher. Then set `"device": "gpu"` in the input file.
 
 ## Example
 The programs are run as modules of the installed package. Generate a data set with:
@@ -134,23 +131,6 @@ Two batch scripts in the repository's `scripts/` folder run convergence sweeps:
 Each program and script describes its options at the top of its file.
 
 Before version 1.0, these programs were scripts in `scripts/`, run as e.g. `python run_py3DED.py`. `run_py3DED.py`, `run_py3DED_compare2.py` and `run_py3DED_hkl+Rint.py` are now `py3DED.run`, `py3DED.run_compare2` and `py3DED.run_hkl_Rint`.
-
-## Changes in results since V2026.7
-Results from version 1.0 differ from those of the earlier V2026.7 branch in three ways; all three are corrections:
-
-- **Bloch waves:** *ab*TEM applied the Bloch-wave metric inconsistently, so the paraxial Bloch waves (`use_wave_eq: true`) did not solve the same equation as the first-order Fresnel multislice. The fix changes the Bloch-wave intensities, mostly in weak frames at large thickness, and improves the agreement with multislice.
-- **Non-cubic crystals:** for a non-cubic unit cell with a nonzero `rotation_axis_orientation`, the crystallite cut for multislice did not fill the simulation box. Cubic cells are unaffected.
-- **Sampling:** grid sizes are rounded to fast FFT sizes, which shifts the real-space sampling slightly from the requested value.
-
-## Example runtimes
-These times were measured with V2026.7. The multislice of version 1.0 is faster.
-
-Multislice calculations of 451 orientations using the input files in `examples/Si_orientation_omega/*.json` took about 15 hours, the Bloch wave calculations took 4 minutes. The calculations ran on a Windows desktop computer with a GeForce RTX 3060 GPU.
-
-Multislice calculations of 16 orientations using the input files in `examples/convergence_tests/Si_MS_boxsize/*.json` took between 2 minutes (`Si_box_25.json`) and 60 minutes (`Si_box_250.json`).
-
-## Compatible *ab*TEM versions
-py3DED 1.0 requires *ab*TEM 1.1.0 or later, the first release that includes the crop/window detector, finite-crystal and rotation-series tooling py3DED uses ([abTEM#384](https://github.com/abTEM/abTEM/pull/384) and the PRs stacked with it). `pip install py3DED` installs it automatically.
 
 ## License
 py3DED is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. See `LICENSE`.
