@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Run py3DED.run_py3DED_hkl_Rint on every ms/bw zarr store under a results directory
+# Run py3DED.run_hkl_Rint on every ms/bw zarr store under a results directory
 # (one subfolder per box-size run, e.g. results/Si_boxsize/*_100x100x1000_16/),
-# and py3DED.run_py3DED_compare2 on every subfolder that has BOTH ms and bw stores
+# and py3DED.run_compare2 on every subfolder that has BOTH ms and bw stores
 # (most Si_MS_boxsize configs are MS-only, so compare2 will only apply to a
 # few -- that's expected, not a bug). A folder with only supercell.zarr(.zip)
 # -- the run hasn't reached, or crashed before, the multislice/Bloch-wave
@@ -22,7 +22,7 @@ RESULTS_DIR="${1:-$REPO_ROOT/examples/convergence_tests/Si_MS_boxsize/results/Si
 PYTHON="${2:-python}"
 
 # find_spec only locates the modules: importing them would run them.
-for module in py3DED.run_py3DED_hkl_Rint py3DED.run_py3DED_compare2; do
+for module in py3DED.run_hkl_Rint py3DED.run_compare2; do
     if ! "$PYTHON" -c "import importlib.util, sys; sys.exit(importlib.util.find_spec('$module') is None)" 2>/dev/null; then
         echo "$PYTHON can't find $module -- install py3DED (pip install py3DED) or pass the python of an environment that has it." >&2
         exit 1
@@ -88,7 +88,7 @@ for folder in "${folders[@]}"; do
     fi
 
     if [ -n "$ms_store" ]; then
-        if "$PYTHON" -m py3DED.run_py3DED_hkl_Rint "$ms_store" > "$LOG_DIR/${name}_hkl_ms.log" 2>&1 < /dev/null; then
+        if "$PYTHON" -m py3DED.run_hkl_Rint "$ms_store" > "$LOG_DIR/${name}_hkl_ms.log" 2>&1 < /dev/null; then
             hkl_ms_status="ok"
         else
             hkl_ms_status="FAILED"
@@ -97,7 +97,7 @@ for folder in "${folders[@]}"; do
     fi
 
     if [ -n "$bw_store" ]; then
-        if "$PYTHON" -m py3DED.run_py3DED_hkl_Rint "$bw_store" > "$LOG_DIR/${name}_hkl_bw.log" 2>&1 < /dev/null; then
+        if "$PYTHON" -m py3DED.run_hkl_Rint "$bw_store" > "$LOG_DIR/${name}_hkl_bw.log" 2>&1 < /dev/null; then
             hkl_bw_status="ok"
         else
             hkl_bw_status="FAILED"
@@ -108,7 +108,7 @@ for folder in "${folders[@]}"; do
     if [ -n "$ms_store" ] && [ -n "$bw_store" ]; then
         # Explicit two-file form (bw, then ms): the single-folder form only
         # finds ms/bw.zarr.zip and ms/bw.zarr, not the older ms/bw.zip names.
-        if "$PYTHON" -m py3DED.run_py3DED_compare2 "$bw_store" "$ms_store" > "$LOG_DIR/${name}_compare2.log" 2>&1 < /dev/null; then
+        if "$PYTHON" -m py3DED.run_compare2 "$bw_store" "$ms_store" > "$LOG_DIR/${name}_compare2.log" 2>&1 < /dev/null; then
             compare_status="ok"
         else
             compare_status="FAILED"

@@ -70,7 +70,7 @@ if len(call_arguments) > 1 and call_arguments[1].endswith('.json'):
 else:
     print('No input file provided.')
     print('Example call:')
-    print('python -m py3DED.run_py3DED "path/to/settings.json"')
+    print('python -m py3DED.run "path/to/settings.json"')
     print()
     print('''
 {"cif_file": "data/unit_cells/Si_CollCode51688.cif",

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Batch-run every *.json config in a convergence_tests folder (e.g.
 # examples/convergence_tests/Si_MS_boxsize, Si_BW_gmax, Si_BW_Sgmax, or one of
-# Si_MS_slice_thickness's subfolders) through py3DED.run_py3DED, one at a
+# Si_MS_slice_thickness's subfolders) through py3DED.run, one at a
 # time, logging each run and continuing past individual failures instead of
 # aborting the whole sweep. Non-recursive -- each of these folders (or
 # subfolder, for Si_MS_slice_thickness) is its own independent sweep over one
@@ -22,8 +22,8 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CONFIG_DIR="${1:-$REPO_ROOT/examples/convergence_tests/Si_MS_boxsize}"
 PYTHON="${2:-python}"
 
-# find_spec only locates the module: importing py3DED.run_py3DED would run it.
-if ! "$PYTHON" -c "import importlib.util, sys; sys.exit(importlib.util.find_spec('py3DED.run_py3DED') is None)" 2>/dev/null; then
+# find_spec only locates the module: importing py3DED.run would run it.
+if ! "$PYTHON" -c "import importlib.util, sys; sys.exit(importlib.util.find_spec('py3DED.run') is None)" 2>/dev/null; then
     echo "$PYTHON can't find py3DED -- install it (pip install py3DED) or pass the python of an environment that has it." >&2
     exit 1
 fi
@@ -42,7 +42,7 @@ mkdir -p "$LOG_DIR"
 SUMMARY="$LOG_DIR/summary.tsv"
 echo -e "config\tstatus\tseconds" > "$SUMMARY"
 
-# Run from the config directory. run_py3DED resolves cif_file and
+# Run from the config directory. py3DED.run resolves cif_file and
 # output_folder relative to the JSON file anyway; older versions resolved them
 # relative to the working directory, and this keeps both working.
 cd "$CONFIG_DIR"
@@ -65,15 +65,15 @@ for config in "${configs[@]}"; do
     printf '=== %s ===\n' "$config"
     start=$(date +%s)
 
-    # run_py3DED creates output_folder itself; older versions failed if it
+    # py3DED.run creates output_folder itself; older versions failed if it
     # didn't exist yet (e.g. "results/Si_boxsize").
     output_folder=$("$PYTHON" -c "import json,sys; print(json.load(open(sys.argv[1]))['output_folder'])" "$config")
     mkdir -p "$output_folder"
 
     # </dev/null: none of these configs should hit an interactive prompt in
-    # run_py3DED, but this makes sure a stray one fails fast instead of
+    # py3DED.run, but this makes sure a stray one fails fast instead of
     # hanging the whole sweep.
-    if "$PYTHON" -m py3DED.run_py3DED "$config" > "$log_file" 2>&1 < /dev/null; then
+    if "$PYTHON" -m py3DED.run "$config" > "$log_file" 2>&1 < /dev/null; then
         status="ok"
     else
         status="FAILED"

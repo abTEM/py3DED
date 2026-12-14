@@ -65,9 +65,9 @@ The extra installs CuPy 13: on one test system, CuPy 14 resulted in a drasticall
 ## Example
 The programs are run as modules of the installed package. Generate a data set with:
 ```
-python -m py3DED.run_py3DED path_to_input.json
+python -m py3DED.run path_to_input.json
 ```
-This requires that `path_to_input.json` gives the path to an existing CIF file (`cif_file`) and an output folder (`output_folder`). Relative paths are taken relative to the folder of the JSON file, not the current directory, and the output folder is created if needed. Running `python -m py3DED.run_py3DED` without arguments prints an example input file. Depending on the hardware and settings, a run takes from a couple of minutes to many hours.
+This requires that `path_to_input.json` gives the path to an existing CIF file (`cif_file`) and an output folder (`output_folder`). Relative paths are taken relative to the folder of the JSON file, not the current directory, and the output folder is created if needed. Running `python -m py3DED.run` without arguments prints an example input file. Depending on the hardware and settings, a run takes from a couple of minutes to many hours.
 
 Each run writes to a new subfolder of `output_folder`, named after the current date and time, the CIF file and selected settings. It contains:
 
@@ -97,22 +97,22 @@ data.sel(hkl='0 0 0').sel(z=500.0, method='nearest').plot()
 data.isel(hkl=42).sum(dim='x_rotation').plot()
 ```
 
-`py3DED.run_py3DED_hkl_Rint` writes hkl files as a function of thickness. Intensities correspond to Lorentz-corrected, integrated intensities. If a CIF file is found with the relevant symmetry, the internal R factor is calculated as a function of thickness.
+`py3DED.run_hkl_Rint` writes hkl files as a function of thickness. Intensities correspond to Lorentz-corrected, integrated intensities. If a CIF file is found with the relevant symmetry, the internal R factor is calculated as a function of thickness.
 
 ```
-python -m py3DED.run_py3DED_hkl_Rint path_to_run_folder/bw.zarr.zip
+python -m py3DED.run_hkl_Rint path_to_run_folder/bw.zarr.zip
 ```
 
-If `ms.zarr.zip` and `bw.zarr.zip` are generated in the same simulation run, i.e., with identical settings and thus with the same set of reflections in the data set, the two can be compared with `py3DED.run_py3DED_compare2`. It also extracts some example rocking curves and quantifies the overall agreement.
+If `ms.zarr.zip` and `bw.zarr.zip` are generated in the same simulation run, i.e., with identical settings and thus with the same set of reflections in the data set, the two can be compared with `py3DED.run_compare2`. It also extracts some example rocking curves and quantifies the overall agreement.
 
 ```
-python -m py3DED.run_py3DED_compare2 path_to_run_folder/
+python -m py3DED.run_compare2 path_to_run_folder/
 ```
 
 The multislice intensities are already corrected for the power gain of the detector window (`window_func`), so `compare2` applies no further scaling by default (`'scale': False`). For data written by versions before this one, which were not corrected, set `'scale': 'Hann'`.
 
 ## Further settings
-Besides the settings printed by `python -m py3DED.run_py3DED`, the input file accepts:
+Besides the settings printed by `python -m py3DED.run`, the input file accepts:
 
 - **`propagator`:** `"paraxial"` (default) or `"exact"`. It sets the propagator for both methods, so that they solve the same equation:
   - `"paraxial"` uses the first-order Fresnel propagator for multislice, and the Bloch waves of `use_wave_eq` (default `true`);
@@ -136,11 +136,11 @@ Besides the settings printed by `python -m py3DED.run_py3DED`, the input file ac
 Two batch scripts in the repository's `scripts/` folder run convergence sweeps:
 
 - **`run_convergence_sweep.sh`:** runs every input file in one folder of `examples/convergence_tests` (e.g. `Si_MS_boxsize`).
-- **`run_convergence_analysis.sh`:** runs `py3DED.run_py3DED_hkl_Rint` and `py3DED.run_py3DED_compare2` on each result of such a sweep.
+- **`run_convergence_analysis.sh`:** runs `py3DED.run_hkl_Rint` and `py3DED.run_compare2` on each result of such a sweep.
 
 Each program and script describes its options at the top of its file.
 
-Before version 1.0, these programs were scripts in `scripts/` and were run as `python run_py3DED.py`; `run_py3DED_hkl+Rint.py` is now `py3DED.run_py3DED_hkl_Rint`.
+Before version 1.0, these programs were scripts in `scripts/`, run as e.g. `python run_py3DED.py`. `run_py3DED.py`, `run_py3DED_compare2.py` and `run_py3DED_hkl+Rint.py` are now `py3DED.run`, `py3DED.run_compare2` and `py3DED.run_hkl_Rint`.
 
 ## Changes in results since V2026.7
 Results from version 1.0 differ from those of the earlier V2026.7 branch in three ways; all three are corrections:
@@ -159,3 +159,5 @@ Multislice calculations of 16 orientations using the input files in `examples/co
 ## Compatible *ab*TEM versions
 py3DED 1.0 requires *ab*TEM 1.1.0 or later, the first release that includes the crop/window detector, finite-crystal and rotation-series tooling py3DED uses ([abTEM#384](https://github.com/abTEM/abTEM/pull/384) and the PRs stacked with it). `pip install py3DED` installs it automatically.
 
+## License
+py3DED is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. See `LICENSE`.

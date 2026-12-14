@@ -8,7 +8,7 @@ import dask
 import zarr
 
 # Reopening a .zip zarr store in "a" mode to add a few more attrs -- e.g.
-# run_py3DED.py adding runtime_seconds after abtem.to_zarr already wrote
+# py3DED.run adding runtime_seconds after abtem.to_zarr already wrote
 # array data and its own metadata -- appends a second zarr.json entry rather
 # than replacing the first; zarr/zipfile read the last one back on load, so
 # this is harmless, but zipfile.ZipFile warns every time it happens. The
