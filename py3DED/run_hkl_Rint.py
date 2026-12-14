@@ -422,7 +422,7 @@ if __name__ == '__main__':
             file_zarr = None
 
     if not file_zarr:
-        print("""Usage: python run_py3DED_merged.py <zarr_file>
+        print("""Usage: python -m py3DED.run_hkl_Rint <zarr_file>
         'settings.json' and a CIF file expected in the folder
         """)
         input()

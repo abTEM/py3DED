@@ -70,7 +70,7 @@ if len(call_arguments) > 1 and call_arguments[1].endswith('.json'):
 else:
     print('No input file provided.')
     print('Example call:')
-    print('python run_py3DED.py "path/to/settings.json"')
+    print('python -m py3DED.run "path/to/settings.json"')
     print()
     print('''
 {"cif_file": "data/unit_cells/Si_CollCode51688.cif",
@@ -103,7 +103,11 @@ else:
 "scheduler": "threads",
 "precision": "float32"}
 ''')
-    input('... press enter to exit.')
+    try:
+        input('... press enter to exit.')
+    except EOFError:  # no terminal to press enter in
+        pass
+    raise SystemExit(1)
     
     
 #

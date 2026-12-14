@@ -2,16 +2,16 @@
 """Compare MS vs. BW for a single py3DED run whose config.energy was a list
 (abTEM's energy ensemble), plotting the Bragg R factor of integrated
 intensities as a function of thickness -- R_z, the same metric as
-run_py3DED_compare2.py's R_z.pdf -- with one curve per energy on a shared
+py3DED.run_compare2's R_z.pdf -- with one curve per energy on a shared
 plot, instead of one plot per energy.
 
 Usage:
-    python plot_rz_vs_energy.py <result_folder> [--g_max_limit VALUE] [--tolerance VALUE]
+    python -m py3DED.plot_rz_vs_energy <result_folder> [--g_max_limit VALUE] [--tolerance VALUE]
 
 result_folder can either be one run's own output directory (directly
 containing ms.zarr/bw.zarr, or their .zip forms), or the output_folder a
 config points at (e.g. examples/Si_kinetic_energy/results_energy_ensemble/)
--- each run of run_py3DED.py creates its own timestamped subfolder there, so
+-- each run of py3DED.run creates its own timestamped subfolder there, so
 this script looks one level down for a subfolder with both an ms and a bw
 store if result_folder itself doesn't have them directly. Both stores must
 carry an "Energy" dimension, which abtem.from_zarr(...).to_data_array()
@@ -40,7 +40,7 @@ def find_store(folder: Path, stem: str):
 def find_run_folder(result_folder: Path) -> Path:
     """Return the folder that actually has both an ms and a bw store: either
     result_folder itself, or -- if not -- whichever of its immediate
-    subfolders does. run_py3DED.py names each run's subfolder with a leading
+    subfolders does. py3DED.run names each run's subfolder with a leading
     YYYYMMDD-HHMMSS timestamp, so subfolders sort chronologically; if more
     than one qualifies, the most recent one is used."""
     if find_store(result_folder, "ms") and find_store(result_folder, "bw"):
@@ -66,7 +66,7 @@ def find_run_folder(result_folder: Path) -> Path:
 
 def bragg_r_z(data_bw, data_ms, tolerance=1e-6):
     """Bragg R factor of rotation-integrated intensities (excl. 000), one per
-    (energy, thickness) -- per energy, identical to run_py3DED_compare2.py's
+    (energy, thickness) -- per energy, identical to py3DED.run_compare2's
     R_z for a single-energy run with scale=False and no averaging_depth.
 
     The tolerance filter is applied per energy, as compare2 would when run on
