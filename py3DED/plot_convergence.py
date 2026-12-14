@@ -35,7 +35,7 @@ Si_MS_boxsize/Si_MS_slice_thickness sweeps and the BW-only Si_BW_gmax/
 Si_BW_Sgmax sweeps all work the same way here.
 
 Usage:
-    python plot_convergence.py <results_dir> [--parameter KEY] [--reference VALUE]
+    python -m py3DED.plot_convergence <results_dir> [--parameter KEY] [--reference VALUE]
 
 results_dir is the directory containing one subfolder per run (each with its
 own settings.json and ms/bw store, in either zip or plain-directory form).

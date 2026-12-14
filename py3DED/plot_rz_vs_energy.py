@@ -6,7 +6,7 @@ run_py3DED_compare2.py's R_z.pdf -- with one curve per energy on a shared
 plot, instead of one plot per energy.
 
 Usage:
-    python plot_rz_vs_energy.py <result_folder> [--g_max_limit VALUE] [--tolerance VALUE]
+    python -m py3DED.plot_rz_vs_energy <result_folder> [--g_max_limit VALUE] [--tolerance VALUE]
 
 result_folder can either be one run's own output directory (directly
 containing ms.zarr/bw.zarr, or their .zip forms), or the output_folder a

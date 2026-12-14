@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Batch-run every *.json config in a convergence_tests folder (e.g.
 # examples/convergence_tests/Si_MS_boxsize, Si_BW_gmax, Si_BW_Sgmax, or one of
-# Si_MS_slice_thickness's subfolders) through scripts/run_py3DED.py, one at a
+# Si_MS_slice_thickness's subfolders) through py3DED.run_py3DED, one at a
 # time, logging each run and continuing past individual failures instead of
 # aborting the whole sweep. Non-recursive -- each of these folders (or
 # subfolder, for Si_MS_slice_thickness) is its own independent sweep over one
@@ -14,17 +14,17 @@
 # config_dir defaults to examples/convergence_tests/Si_MS_boxsize relative to
 # this script's own repo. The python executable defaults to "python" on PATH;
 # pass e.g. a conda env's python explicitly if that's not the one with
-# py3DED/abTEM installed:
+# py3DED installed:
 #   ./run_convergence_sweep.sh ../examples/convergence_tests/Si_BW_gmax /path/to/env/bin/python
 set -uo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CONFIG_DIR="${1:-$REPO_ROOT/examples/convergence_tests/Si_MS_boxsize}"
-SCRIPT="$REPO_ROOT/scripts/run_py3DED.py"
 PYTHON="${2:-python}"
 
-if [ ! -f "$SCRIPT" ]; then
-    echo "Can't find run_py3DED.py at $SCRIPT -- adjust REPO_ROOT in this script if it lives elsewhere." >&2
+# find_spec only locates the module: importing py3DED.run_py3DED would run it.
+if ! "$PYTHON" -c "import importlib.util, sys; sys.exit(importlib.util.find_spec('py3DED.run_py3DED') is None)" 2>/dev/null; then
+    echo "$PYTHON can't find py3DED -- install it (pip install py3DED) or pass the python of an environment that has it." >&2
     exit 1
 fi
 
@@ -42,10 +42,9 @@ mkdir -p "$LOG_DIR"
 SUMMARY="$LOG_DIR/summary.tsv"
 echo -e "config\tstatus\tseconds" > "$SUMMARY"
 
-# cif_file and output_folder in these configs are relative paths, resolved
-# against the working directory run_py3DED.py is launched from -- not
-# against the JSON file's own location -- so cd into the config directory
-# first, matching how these configs are meant to be run.
+# Run from the config directory. run_py3DED resolves cif_file and
+# output_folder relative to the JSON file anyway; older versions resolved them
+# relative to the working directory, and this keeps both working.
 cd "$CONFIG_DIR"
 
 shopt -s nullglob
@@ -66,17 +65,15 @@ for config in "${configs[@]}"; do
     printf '=== %s ===\n' "$config"
     start=$(date +%s)
 
-    # run_py3DED.py's output_base.mkdir() has no parents=True, so it fails if
-    # the config's own output_folder (e.g. "results/Si_boxsize") doesn't
-    # already exist -- create it up front rather than let every config fail
-    # on that alone.
+    # run_py3DED creates output_folder itself; older versions failed if it
+    # didn't exist yet (e.g. "results/Si_boxsize").
     output_folder=$("$PYTHON" -c "import json,sys; print(json.load(open(sys.argv[1]))['output_folder'])" "$config")
     mkdir -p "$output_folder"
 
     # </dev/null: none of these configs should hit an interactive prompt in
-    # run_py3DED.py, but this makes sure a stray one fails fast instead of
+    # run_py3DED, but this makes sure a stray one fails fast instead of
     # hanging the whole sweep.
-    if "$PYTHON" "$SCRIPT" "$config" > "$log_file" 2>&1 < /dev/null; then
+    if "$PYTHON" -m py3DED.run_py3DED "$config" > "$log_file" 2>&1 < /dev/null; then
         status="ok"
     else
         status="FAILED"

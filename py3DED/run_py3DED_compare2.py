@@ -88,10 +88,10 @@ else:
     You can call the program in the following ways:
     
     (1) Default folder structure with bw.zarr.zip and ms.zarr.zip (or bw.zarr and ms.zarr):
-    python run_py3DED_analyse "path/to/folder_with_zarr_files"
+    python -m py3DED.run_py3DED_compare2 "path/to/folder_with_zarr_files"
     
     (2) Example call specifying output files of Bloch wave and multislice runs:
-    python run_py3DED_analyse "path/to/bw_xyz.zarr" "path/to/ms_123.zarr"
+    python -m py3DED.run_py3DED_compare2 "path/to/bw_xyz.zarr" "path/to/ms_123.zarr"
     
     (3) If you update the dictionary setup_analysis ('bw_file', 'ms_file'),
         you can call the program without arguments.
