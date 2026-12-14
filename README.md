@@ -10,24 +10,15 @@ With a minimal input, i.e. a configuration file in JSON format and a CIF file of
 
 py3DED is also useful to compare multislice with Bloch wave calculations.
 
-## Publication
-py3DED and the comparison of multislice with Bloch-wave simulations it enables are described in:
+## Citing py3DED
 
-> M. K. Cabaj, J. Madsen, T. Susi, L. Palatinus and P. B. Klar (2027). Simulating continuous-rotation 3D electron diffraction: a multislice and Bloch wave framework. *Acta Cryst.* A**83**(1). [doi:10.1107/S2053273326011733](https://doi.org/10.1107/S2053273326011733)
+If you find py3DED useful in your research, please cite our article:
 
-If you use py3DED, please cite this article.
+M. K. Cabaj, J. Madsen, T. Susi, L. Palatinus & P. B. Klar, "Simulating continuous-rotation 3D electron diffraction: a multislice and Bloch wave framework", Acta Crystallographica A 83 (2027), doi:[10.1107/S2053273326011733](https://doi.org/10.1107/S2053273326011733).
 
-```bibtex
-@article{cabaj2027py3ded,
-  author  = {Cabaj, Ma{\l}gorzata K. and Madsen, Jacob and Susi, Toma and Palatinus, Luk{\'a}{\v{s}} and Klar, Paul B.},
-  title   = {Simulating continuous-rotation {3D} electron diffraction: a multislice and {Bloch} wave framework},
-  journal = {Acta Crystallographica Section A: Foundations and Advances},
-  year    = {2027},
-  volume  = {83},
-  number  = {1},
-  doi     = {10.1107/S2053273326011733}
-}
-```
+py3DED runs its simulations with *ab*TEM; please also cite the *ab*TEM methods article:
+
+J. Madsen & T. Susi, "The abTEM code: transmission electron microscopy from first principles", Open Research Europe 1: 24 (2021), doi:[10.12688/openreseurope.13015.2](https://doi.org/10.12688/openreseurope.13015.2).
 
 ## Installation
 py3DED needs Python 3.11 or later. Create and activate a virtual environment:
