@@ -1,2 +1,9 @@
-abtem
-xarray
+# A tested environment, for reproducing results exactly. setup.cfg only sets
+# lower bounds; install these with: pip install -r requirements.txt py3DED
+abtem==1.1.0
+ase==3.29.0
+numpy==2.4.6
+pandas==2.2.3
+scipy==1.16.3
+xarray==2026.4.0
+zarr==3.1.5
